@@ -24,7 +24,7 @@ pipeline {
               usernameVariable: 'ACR_USER', passwordVariable: 'ACR_PWD')]) {
             sh 'echo "$ACR_PWD" | docker login "$REG_HOST" -u "$ACR_USER" --password-stdin'
           }
-          sh 'DOCKER_BUILDKIT=1 docker build -t "$IMAGE_APP:$SHA" app/'
+          sh 'DOCKER_BUILDKIT=1 docker build --provenance=false --sbom=false -t "$IMAGE_APP:$SHA" app/'
           sh 'docker push "$IMAGE_APP:$SHA"'
         }
       }
