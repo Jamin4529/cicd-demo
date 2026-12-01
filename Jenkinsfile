@@ -1,7 +1,7 @@
 pipeline {
   agent any
   environment {
-    REG_HOST  = 'crpi-tjun92zn8ah3mbad-vpc.cn-hangzhou.personal.cr.aliyuncs.com'
+    REG_HOST  = 'crpi-tjun92zn8ah3mbad.cn-hangzhou.personal.cr.aliyuncs.com'
     REG       = "${REG_HOST}/lijatu"
     IMAGE_APP = "${REG}/app"
   }
