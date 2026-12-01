@@ -1,7 +1,8 @@
 pipeline {
   agent any
   environment {
-    REG       = 'crpi-tjun92zn8ah3mbad-vpc.cn-hangzhou.personal.cr.aliyuncs.com/lijatu'
+    REG_HOST  = 'crpi-tjun92zn8ah3mbad-vpc.cn-hangzhou.personal.cr.aliyuncs.com'
+    REG       = "${REG_HOST}/lijatu"
     IMAGE_APP = "${REG}/app"
   }
   stages {
@@ -21,7 +22,7 @@ pipeline {
           env.SHA = env.GIT_COMMIT[0..7]
           withCredentials([usernamePassword(credentialsId: 'acr',
               usernameVariable: 'ACR_USER', passwordVariable: 'ACR_PWD')]) {
-            sh 'echo "$ACR_PWD" | docker login "$REG" -u "$ACR_USER" --password-stdin'
+            sh 'echo "$ACR_PWD" | docker login "$REG_HOST" -u "$ACR_USER" --password-stdin'
           }
           sh 'DOCKER_BUILDKIT=1 docker build -t "$IMAGE_APP:$SHA" app/'
           sh 'docker push "$IMAGE_APP:$SHA"'
