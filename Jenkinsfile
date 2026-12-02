@@ -29,8 +29,15 @@ pipeline {
         }
       }
     }
+    stage('部署') {
+      when { environment name: 'BUILD_APP', value: 'true' }
+      steps {
+        sh 'kubectl -n prod set image deployment/app app="$IMAGE_APP:$SHA"'
+        sh 'kubectl -n prod rollout status deployment/app --timeout=120s'
+      }
+    }
   }
   post {
-    failure { echo 'BUILD FAILED' }
+    failure { echo 'BUILD FAILED - 阶段6会在这里接钉钉通知' }
   }
 }
