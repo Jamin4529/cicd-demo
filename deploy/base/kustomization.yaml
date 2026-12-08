@@ -3,4 +3,4 @@ kind: Kustomization
 resources: [deployment.yaml, service.yaml]
 images:
   - name: crpi-tjun99zn8ah3mbad-vpc.cn-hangzhou.personal.cr.aliyuncs.com/lijatu/app
-    newTag: INITIAL
+    newTag: 9874ab3e

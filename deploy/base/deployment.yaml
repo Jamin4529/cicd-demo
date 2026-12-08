@@ -15,7 +15,7 @@ spec:
         - name: acr
       containers:
         - name: app
-          image: crpi-tjun99zn8ah3mbad-vpc.cn-hangzhou.personal.cr.aliyuncs.com/lijatu/app:INITIAL
+          image: crpi-tjun99zn8ah3mbad-vpc.cn-hangzhou.personal.cr.aliyuncs.com/lijatu/app:9874ab3e
           ports: [{ containerPort: 80 }]
           resources:
             requests: { cpu: 100m, memory: 64Mi }
