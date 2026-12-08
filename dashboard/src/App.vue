@@ -36,3 +36,4 @@ onMounted(() => { loadCards(); loadTrend(); setInterval(loadCards, 30000) })
     <div id="trend" style="width: 100%; height: 320px; margin-top: 24px"></div>
   </div>
 </template>
+Tue Dec  8 11:55:41     2026
