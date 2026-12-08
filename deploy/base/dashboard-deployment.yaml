@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dashboard
+  namespace: prod
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: dashboard }
+  template:
+    metadata:
+      labels: { app: dashboard }
+    spec:
+      imagePullSecrets:
+        - name: acr
+      containers:
+        - name: dashboard
+          image: crpi-tjun99zn8ah3mbad-vpc.cn-hangzhou.personal.cr.aliyuncs.com/lijatu/dashboard:INITIAL
+          ports: [{ containerPort: 80 }]
+          resources:
+            requests: { cpu: 50m, memory: 32Mi }
+            limits: { cpu: 300m, memory: 128Mi }
