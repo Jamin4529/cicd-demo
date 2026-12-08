@@ -1,6 +1,6 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
-resources: [deployment.yaml, service.yaml]
+resources: [deployment.yaml, service.yaml, dashboard-deployment.yaml, dashboard-service.yaml]
 images:
   - name: crpi-tjun99zn8ah3mbad-vpc.cn-hangzhou.personal.cr.aliyuncs.com/lijatu/app
     newTag: 9874ab3e
