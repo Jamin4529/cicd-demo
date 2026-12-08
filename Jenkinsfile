@@ -61,6 +61,11 @@ pipeline {
     }
   }
   post {
-    failure { echo 'BUILD FAILED - 阶段6会在这里接钉钉通知' }
+    failure {
+      script {
+        // 构建失败 → 钉钉机器人（消息含关键词"告警"过安全过滤）
+        dingtalkSend text: "告警 Jenkins 构建失败：${env.JOB_NAME} #${env.BUILD_NUMBER}，请检查 ${env.BUILD_URL}"
+      }
+    }
   }
 }
