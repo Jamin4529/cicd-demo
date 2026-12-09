@@ -44,6 +44,20 @@ Prometheus(容器) ──抓取──> Jenkins + kube-state-metrics
 # 7. 告警：rules.yml 分级规则 + Alertmanager + 钉钉适配器
 ```
 
+## 技术选型
+
+| 层 | 选型 | 理由 |
+|---|---|---|
+| 代码仓库 | Gitee | Webhook 原生触发；路径过滤不支持，判断放 Jenkinsfile |
+| CI/CD | Jenkins 声明式 Pipeline | 裸 Docker 跑省内存；插件生态成熟（GWT/Prometheus/钉钉） |
+| 镜像仓库 | 阿里云 ACR 个人版 | 免费；集群内走 VPC 地址免流量费 |
+| 集群 | k3s（ECS 单节点） | 轻量 K8s 发行版，资源占用适合 2C8G |
+| 部署 | Kustomize + kubectl | 无模板引擎负担，diff 友好 |
+| 包管理 | pnpm | 依赖安装比 npm 快 3~5 倍 |
+| 镜像构建 | BuildKit + cache mount | 层缓存加速重复构建 |
+| 监控 | Prometheus + kube-state-metrics + Alertmanager | 15 天保留期；KSM 需手动 apply（k3s 不自带） |
+| 看板 | Vue3 + ECharts（自绘）+ Grafana（Jenkins 内置大盘） | Vue 直查 Prometheus API，展示逻辑可控 |
+
 ## 关键设计
 
 - **变更检测**：`git diff HEAD~1` 按目录判定构建目标，改哪个构建哪个，避免全量构建
