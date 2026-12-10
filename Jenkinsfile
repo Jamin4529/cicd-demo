@@ -2,7 +2,7 @@ pipeline {
   agent any
   environment {
     REG_HOST   = 'crpi-占位ACR实例ID-vpc.cn-hangzhou.personal.cr.aliyuncs.com'
-    REG        = "${REG_HOST}/lijatu"
+    REG        = "${REG_HOST}/占位命名空间"
     IMAGE_APP  = "${REG}/app"
     IMAGE_DASH = "${REG}/dashboard"
   }

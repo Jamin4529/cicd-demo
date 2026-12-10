@@ -15,7 +15,7 @@ spec:
         - name: acr
       containers:
         - name: app
-          image: crpi-占位ACR实例ID-vpc.cn-hangzhou.personal.cr.aliyuncs.com/lijatu/app:9874ab3e
+          image: crpi-占位ACR实例ID-vpc.cn-hangzhou.personal.cr.aliyuncs.com/占位命名空间/app:9874ab3e
           ports: [{ containerPort: 80 }]
           resources:
             requests: { cpu: 100m, memory: 64Mi }
