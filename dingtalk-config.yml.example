@@ -1,0 +1,6 @@
+# 钉钉适配器配置模板——把 Alertmanager 的 webhook 报文翻译成钉钉机器人格式
+# 用法：复制为 config.yml，替换 access_token；机器人安全设置选"自定义关键词"（与规则 summary 前缀一致）
+# 注意：Alertmanager 原生 JSON 钉钉不认，必须经本适配器翻译（timonwong/prometheus-webhook-dingtalk）
+targets:
+  cicd:
+    url: https://oapi.dingtalk.com/robot/send?access_token=<你的钉钉机器人token>

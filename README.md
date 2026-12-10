@@ -32,7 +32,7 @@ Prometheus(容器) ──抓取──> Jenkins + kube-state-metrics
 
 ## 快速复现
 
-详细分步操作与每阶段踩坑复盘见 `docs/`（或实施手册），核心流程：
+分阶段实操手册见 **`docs/项目实施手册.md`**（每步带验证点，附录 A~E 为各阶段踩坑复盘），核心流程：
 
 ```bash
 # 1. 基础环境：Docker + k3s(--disable traefik) + Jenkins 容器 + kube-state-metrics

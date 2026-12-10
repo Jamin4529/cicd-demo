@@ -1,0 +1,11 @@
+# Alertmanager 配置模板——钉钉机器人通道（经 webhook-dingtalk 翻译）
+# 复制为 alertmanager.yml，替换三处占位符后使用；真实文件已在 .gitignore，永不入库
+route:
+  receiver: dingtalk     # 所有告警默认走钉钉
+  group_wait: 30s        # 触发后等 30s 聚合同批再发
+  repeat_interval: 4h    # 未恢复的告警 4h 后重复提醒
+receivers:
+  - name: dingtalk
+    webhook_configs:
+      - url: http://127.0.0.1:8060/dingtalk/cicd/send   # webhook-dingtalk 适配器入口
+        send_resolved: true   # 告警恢复也发一条
