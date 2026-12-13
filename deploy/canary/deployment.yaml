@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app-canary
+  namespace: prod
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: app, track: canary }
+  template:
+    metadata:
+      labels: { app: app, track: canary }
+    spec:
+      imagePullSecrets:
+        - name: acr
+      containers:
+        - name: app
+          image: crpi-<YOUR_ACR_ID>-vpc.cn-hangzhou.personal.cr.aliyuncs.com/<YOUR_NAMESPACE>/app:109ed873
+          ports: [{ containerPort: 80 }]
+          resources:
+            requests: { cpu: 100m, memory: 64Mi }
+            limits: { cpu: 500m, memory: 256Mi }

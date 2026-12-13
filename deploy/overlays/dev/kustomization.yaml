@@ -1,0 +1,55 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: dev
+resources:
+  - ../../base
+images:
+  - name: crpi-<YOUR_ACR_ID>-vpc.cn-hangzhou.personal.cr.aliyuncs.com/<YOUR_NAMESPACE>/app
+    newTag: 109ed873
+  - name: crpi-<YOUR_ACR_ID>-vpc.cn-hangzhou.personal.cr.aliyuncs.com/<YOUR_NAMESPACE>/dashboard
+    newTag: 109ed873
+patches:
+  - target:
+      kind: Service
+      name: app-stable
+    patch: |-
+      - op: replace
+        path: /spec/type
+        value: ClusterIP
+      - op: remove
+        path: /spec/ports/0/nodePort
+  - target:
+      kind: Service
+      name: dashboard
+    patch: |-
+      - op: replace
+        path: /spec/type
+        value: ClusterIP
+      - op: remove
+        path: /spec/ports/0/nodePort
+  - patch: |-
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: app-stable
+      spec:
+        template:
+          spec:
+            containers:
+              - name: app
+                resources:
+                  requests: { cpu: 50m, memory: 32Mi }
+                  limits: { cpu: 250m, memory: 128Mi }
+  - patch: |-
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: dashboard
+      spec:
+        template:
+          spec:
+            containers:
+              - name: dashboard
+                resources:
+                  requests: { cpu: 25m, memory: 32Mi }
+                  limits: { cpu: 50m, memory: 64Mi }

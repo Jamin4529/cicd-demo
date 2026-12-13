@@ -1,0 +1,10 @@
+groups:
+  - name: nginx_logs
+    rules:
+      - alert: Nginx5xxBurst
+        expr: sum(count_over_time({container="nginx"} |~ "\" 5[0-9]{2} " [1m])) > 3
+        for: 0m
+        labels:
+          severity: warning
+        annotations:
+          summary: "告警：Nginx 1分钟内出现多次 5xx 错误日志"

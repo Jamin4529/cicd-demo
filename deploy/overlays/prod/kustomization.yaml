@@ -1,0 +1,10 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: prod
+resources:
+  - ../../base
+images:
+  - name: crpi-<YOUR_ACR_ID>-vpc.cn-hangzhou.personal.cr.aliyuncs.com/<YOUR_NAMESPACE>/app
+    newTag: 10e27404
+  - name: crpi-<YOUR_ACR_ID>-vpc.cn-hangzhou.personal.cr.aliyuncs.com/<YOUR_NAMESPACE>/dashboard
+    newTag: 109ed873
